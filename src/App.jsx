@@ -11,15 +11,14 @@ function App() {
   ])
   const [newTask, setNewTask] = useState('')
 
-// setTasks([...tasks, newTask]); = ... prend toutes les valeurs de tasks et les ajoute dans un nouveau tableau auquel on ajoute newTask
-// setNewTask(''); = on vide le champ une fois la tâche ajoutée
-// [newTask, tasks, setTasks] = on ajoute les dépendances pour que useCallback sache quand recréer la fonction
-  const handleAddTask = useCallback(() => { {
-      setTasks([...tasks, newTask]);
-      setNewTask('{newTask}');
-    }
-  }, [newTask, tasks, setTasks]);
+  const handleAddTask = useCallback(() => {
+    const newTasks = [...tasks, newTask]
+    setTasks(newTasks);
+  }, [tasks, newTask]);
 
+  const handleChangeTaskName = useCallback((e) => {
+    setNewTask(e.target.value);
+  }, []);
 
   return (
     <>
@@ -31,7 +30,13 @@ function App() {
           ))}
         </ul>
         <div className="task-add">
-          <input className="form" type="text" placeholder="Nouvelle tâche" />
+          <input 
+            className="form" 
+            type="text" 
+            placeholder="Nouvelle tâche" 
+            value={newTask} 
+            onChange={handleChangeTaskName} 
+          />
           <button className="btn-form" type="submit" onClick={handleAddTask}>Ajouter</button>
         </div>
       </div>
