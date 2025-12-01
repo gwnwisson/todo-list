@@ -32,7 +32,10 @@ body{
   display: flex;
   flex-direction: row;
   margin: 10px;
+  margin-inline-start: 10px;
   border-radius: 8px;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .task-add{
@@ -49,3 +52,4 @@ body{
 ul{
   padding-inline: 40px;
 }
+
