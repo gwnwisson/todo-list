@@ -93,6 +93,88 @@ Conseils simples :
 - Utilisez des `key` stables (id) pour les listes.
 - Préférez passer des callbacks via props pour que les enfants notifient le parent (lift state up).
 
----
 
-Si vous préférez que je place ce contenu directement dans `README.md` (version principale), dites-le — je peux le coller proprement là-bas.
+UseState = stocher une donnée
+
+```jsx
+const [names, setNames] = useState([]);
+const [newName, setNewName] = useState("");
+```
+
+useCallBack = mémoriser une fonction
+
+```jsx
+const handleAdd = useCallback(() => {
+  setNames([...names, newName]);
+  setNewName("");
+}, [names, newName]);
+```
+
+localStorage =  sauvegarder / récupérer
+
+Lire
+```jsx
+localStorage.getItem("key");
+```
+
+Ecrire 
+```jsx
+localStorage.setItem("key", JSON.stringify(value));
+```
+
+Lire tableau
+```jsx
+JSON.parse(localStorage.getItem("key"));
+```
+
+map() = afficher une liste
+
+```jsx
+{names.map((n, i) => <li key={i}>{n}</li>)}
+```
+
+```jsx
+items.map((item, index) => (
+  <li key={index}>{item}</li>
+));
+```
+
+filter () =  suppr un élément
+
+```jsx
+const handleDelete = useCallback((i) => {
+  setNames(names.filter((_, index) => index !== i));
+}, [names]);
+```
+
+input contrôlé = valeur + onChage reliés au state
+
+```jsx
+<input value={newName} onChange={(e) => setNewName(e.target.value)} />
+```
+
+```jsx
+<input
+  value={stateValue}
+  onChange={(e) => setStateValue(e.target.value)}
+/>
+```
+
+useMemo = optimiser un calcul / mémorise un calcul dépendant d'une valeur
+
+```jsx
+const total = useMemo(() => items.length, [items]);
+```
+
+```jsx
+const memoValue = useMemo(() => {
+  return resultat;
+}, [dependencies]);
+```
+<!-- Le calcul n’est refait que si une valeur dans les dépendances change. -->
+
+```jsx
+const totalTasks = useMemo(() => tasks.length, [tasks]);
+```
+
+<!-- Ça ne se recalcule que quand tasks change, pas à chaque rendu. -->

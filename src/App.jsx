@@ -9,7 +9,7 @@ function App() {
     return savedTasks ? JSON.parse(savedTasks) : [];
   })
 
-  // entourée de useCallback pour que React mémorise cette fonction et ne la recrée que si certaines valeurs changent (ici tasks ou newTask).
+// entourée de useCallback pour que React mémorise cette fonction et ne la recrée que si certaines valeurs changent (ici tasks ou newTask).
   const [newTask, setNewTask] = useState('')
 
 // crées une nouvelle variable locale newTasks.
@@ -26,6 +26,7 @@ function App() {
     setTasks(newTasks)
     setNewTask('');
   }, [tasks, newTask]);
+
 
 
 //   dis à useCallback :
